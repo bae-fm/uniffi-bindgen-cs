@@ -147,7 +147,11 @@ pub fn main() -> Result<()> {
 
         let config_supplier = {
             use uniffi_bindgen::cargo_metadata::CrateConfigSupplier;
-            CrateConfigSupplier::from_cargo_metadata_command(false)?
+            use uniffi_bindgen::CargoMetadataOptions;
+            CrateConfigSupplier::from_cargo_metadata_command(
+                cargo_metadata::MetadataCommand::new(),
+                CargoMetadataOptions::default(),
+            )?
         };
 
         uniffi_bindgen::library_mode::generate_bindings(

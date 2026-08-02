@@ -77,6 +77,12 @@
 {%- when Type::Sequence { inner_type } %}
 {% include "SequenceTemplate.cs" %}
 
+{%- when Type::Set { inner_type } %}
+{% include "SetTemplate.cs" %}
+
+{#- `Box<T>` only exists for scaffolding; the inner type is emitted on its own. #}
+{%- when Type::Box { inner_type } %}
+
 {%- when Type::Bytes %}
 {% include "BytesTemplate.cs" %}
 

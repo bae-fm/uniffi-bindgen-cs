@@ -1,2 +1,5 @@
+# Matches bae-fm/uniffi-rs `upstream-swift-cancel`, which this generator builds
+# against; uniffi_bindgen's own toolchain floor is what sets this, not anything
+# in the C# generator.
 [toolchain]
-channel = "1.88"
+channel = "1.90.0"
