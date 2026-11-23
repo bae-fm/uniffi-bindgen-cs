@@ -40,12 +40,6 @@ internal sealed class UniffiForeignFutureHandle : System.IDisposable {
 // file calls `ffi_<ns>_rust_future_cancel`, and the generated async methods take no
 // CancellationToken. A caller that cancels stops awaiting; the Rust future keeps
 // running and is freed when it finishes.
-//
-// uniffi metadata carries an `is_cancellable` flag per callable (the Swift generator
-// uses it to wrap the poll loop in `withTaskCancellationHandler` and call
-// `rust_future_cancel`). Honouring it here would mean threading a CancellationToken
-// through every generated async signature and registering a callback that cancels the
-// rust future, so it is deliberately left unimplemented rather than half-wired.
 internal static class _UniFFIAsync {
     internal const byte UNIFFI_RUST_FUTURE_POLL_READY = 0;
     // internal const byte UNIFFI_RUST_FUTURE_POLL_MAYBE_READY = 1;

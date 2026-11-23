@@ -7,15 +7,11 @@ members = [
 ]
 
 [workspace.dependencies]
-# bae runs mozilla/uniffi-rs main plus the Swift `Task.cancel()` propagation
-# commits it is upstreaming (bae-fm/uniffi-rs `upstream-swift-cancel`). The C#
-# generator has to read metadata produced by that exact uniffi, so it builds
-# against the same source rather than the 0.31 release. Point these back at
-# crates.io versions once the PR lands and a uniffi release ships with it.
-uniffi = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel", features = ["build"] }
-uniffi_testing = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi_macros = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi_build = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel", features = ["builtin-bindgen"] }
-uniffi_bindgen = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi_meta = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi_udl = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
+# Match the UniFFI revision that writes metadata in bae-bridge.
+uniffi = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46", features = ["build"] }
+uniffi_testing = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi_macros = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi_build = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46", features = ["builtin-bindgen"] }
+uniffi_bindgen = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi_meta = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi_udl = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }

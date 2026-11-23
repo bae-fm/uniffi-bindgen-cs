@@ -359,17 +359,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "extend"
-version = "1.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "311a6d2f1f9d60bff73d2c78a0af97ed27f79672f15c238192a5bbb64db56d00"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
 name = "fastrand"
 version = "2.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1270,8 +1259,8 @@ checksum = "b4ac048d71ede7ee76d585517add45da530660ef4390e49b098733c6e897f254"
 
 [[package]]
 name = "uniffi"
-version = "0.32.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+version = "0.32.2"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "camino",
@@ -1286,14 +1275,12 @@ dependencies = [
 
 [[package]]
 name = "uniffi-bindgen-cs"
-version = "0.11.0+v0.32.0"
+version = "0.11.0+v0.32.2"
 dependencies = [
  "anyhow",
  "askama 0.13.1",
  "camino",
- "cargo_metadata",
  "clap 3.2.25",
- "extend",
  "fs-err 2.11.0",
  "heck 0.4.1",
  "paste",
@@ -1420,7 +1407,7 @@ dependencies = [
 [[package]]
 name = "uniffi-example-arithmetic"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "thiserror 2.0.19",
  "uniffi",
@@ -1429,7 +1416,7 @@ dependencies = [
 [[package]]
 name = "uniffi-example-callbacks"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "thiserror 2.0.19",
  "uniffi",
@@ -1438,7 +1425,7 @@ dependencies = [
 [[package]]
 name = "uniffi-example-custom-types"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "bytes",
@@ -1449,7 +1436,7 @@ dependencies = [
 [[package]]
 name = "uniffi-example-geometry"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "uniffi",
 ]
@@ -1457,7 +1444,7 @@ dependencies = [
 [[package]]
 name = "uniffi-example-rondpoint"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "uniffi",
 ]
@@ -1465,7 +1452,7 @@ dependencies = [
 [[package]]
 name = "uniffi-example-sprites"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "uniffi",
 ]
@@ -1473,7 +1460,7 @@ dependencies = [
 [[package]]
 name = "uniffi-example-todolist"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "once_cell",
  "thiserror 2.0.19",
@@ -1483,7 +1470,7 @@ dependencies = [
 [[package]]
 name = "uniffi-example-traits"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "thiserror 2.0.19",
  "uniffi",
@@ -1492,7 +1479,7 @@ dependencies = [
 [[package]]
 name = "uniffi-fixture-callbacks"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "thiserror 2.0.19",
  "uniffi",
@@ -1501,7 +1488,7 @@ dependencies = [
 [[package]]
 name = "uniffi-fixture-coverall"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "once_cell",
  "thiserror 2.0.19",
@@ -1511,7 +1498,7 @@ dependencies = [
 [[package]]
 name = "uniffi-fixture-docstring"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "thiserror 2.0.19",
  "uniffi",
@@ -1520,7 +1507,7 @@ dependencies = [
 [[package]]
 name = "uniffi-fixture-error-types"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "thiserror 2.0.19",
@@ -1530,7 +1517,7 @@ dependencies = [
 [[package]]
 name = "uniffi-fixture-futures"
 version = "0.21.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "async-trait",
  "futures",
@@ -1543,7 +1530,7 @@ dependencies = [
 [[package]]
 name = "uniffi-fixture-time"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "chrono",
  "thiserror 2.0.19",
@@ -1553,7 +1540,7 @@ dependencies = [
 [[package]]
 name = "uniffi-fixture-trait-methods"
 version = "0.22.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "once_cell",
  "thiserror 2.0.19",
@@ -1562,8 +1549,8 @@ dependencies = [
 
 [[package]]
 name = "uniffi_bindgen"
-version = "0.32.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+version = "0.32.2"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "askama 0.16.0",
@@ -1589,8 +1576,8 @@ dependencies = [
 
 [[package]]
 name = "uniffi_build"
-version = "0.32.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+version = "0.32.2"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "camino",
@@ -1599,8 +1586,8 @@ dependencies = [
 
 [[package]]
 name = "uniffi_core"
-version = "0.32.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+version = "0.32.2"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "async-compat",
@@ -1612,8 +1599,8 @@ dependencies = [
 
 [[package]]
 name = "uniffi_internal_macros"
-version = "0.32.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+version = "0.32.2"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "indexmap 2.14.0",
@@ -1624,8 +1611,8 @@ dependencies = [
 
 [[package]]
 name = "uniffi_macros"
-version = "0.32.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+version = "0.32.2"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "camino",
  "fs-err 3.3.1",
@@ -1640,8 +1627,8 @@ dependencies = [
 
 [[package]]
 name = "uniffi_meta"
-version = "0.32.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+version = "0.32.2"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "siphasher",
@@ -1651,8 +1638,8 @@ dependencies = [
 
 [[package]]
 name = "uniffi_parse_rs"
-version = "0.32.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+version = "0.32.2"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "camino",
@@ -1669,8 +1656,8 @@ dependencies = [
 
 [[package]]
 name = "uniffi_pipeline"
-version = "0.32.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+version = "0.32.2"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "heck 0.5.0",
@@ -1681,8 +1668,8 @@ dependencies = [
 
 [[package]]
 name = "uniffi_testing"
-version = "0.32.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+version = "0.32.2"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "camino",
@@ -1693,8 +1680,8 @@ dependencies = [
 
 [[package]]
 name = "uniffi_udl"
-version = "0.32.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+version = "0.32.2"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "anyhow",
  "textwrap",
@@ -1729,7 +1716,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 [[package]]
 name = "weedle2"
 version = "5.0.0"
-source = "git+https://github.com/bae-fm/uniffi-rs?branch=upstream-swift-cancel#c2429dc7a734677a0c01bd83db98ebab959fd276"
+source = "git+https://github.com/bae-fm/uniffi-rs?rev=a73ddff7eb3e1a73776c5ffda6d01e61532d1c46#a73ddff7eb3e1a73776c5ffda6d01e61532d1c46"
 dependencies = [
  "nom",
 ]

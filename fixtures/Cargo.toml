@@ -33,20 +33,20 @@ uniffi-cs-ext-types-base = { path = "ext-types-csharp/base-crate" }
 uniffi-cs-ext-types-consumer = { path = "ext-types-csharp/consumer-crate" }
 
 # Examples
-uniffi-example-arithmetic = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-example-callbacks = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-example-custom-types = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-example-geometry = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-example-rondpoint = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-example-sprites = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-example-todolist = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-example-traits = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
+uniffi-example-arithmetic = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-example-callbacks = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-example-custom-types = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-example-geometry = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-example-rondpoint = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-example-sprites = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-example-todolist = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-example-traits = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
 
 # Fixtures
-uniffi-fixture-callbacks = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-fixture-coverall = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-fixture-docstring = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-fixture-error-types = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-fixture-futures = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-fixture-time = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
-uniffi-fixture-trait-methods = { git = "https://github.com/bae-fm/uniffi-rs", branch = "upstream-swift-cancel" }
+uniffi-fixture-callbacks = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-fixture-coverall = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-fixture-docstring = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-fixture-error-types = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-fixture-futures = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-fixture-time = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }
+uniffi-fixture-trait-methods = { git = "https://github.com/bae-fm/uniffi-rs", rev = "a73ddff7eb3e1a73776c5ffda6d01e61532d1c46" }

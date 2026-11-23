@@ -1,5 +1,3 @@
-# Matches bae-fm/uniffi-rs `upstream-swift-cancel`, which this generator builds
-# against; uniffi_bindgen's own toolchain floor is what sets this, not anything
-# in the C# generator.
+# Match the toolchain pin of the UniFFI revision in Cargo.toml.
 [toolchain]
-channel = "1.90.0"
+channel = "1.99.0"

@@ -25,6 +25,8 @@ public class TestDocstring
         // not accidentally commented out by docstrings
 
         UniffiDocstringMethods.Test();
+        UniffiDocstringMethods.TestCommentOpen();
+        UniffiDocstringMethods.TestCommentClose();
 
         _ = EnumTest.One;
         _ = EnumTest.Two;
@@ -66,6 +68,8 @@ public class TestDocstring
             "// <docstring-associated-error>",
             "// <docstring-callback-method>",
             "// <docstring-callback>",
+            "// <docstring-comment-close>",
+            "// <docstring-comment-open>",
             "// <docstring-enum-variant-2>",
             "// <docstring-enum-variant>",
             "// <docstring-enum>",

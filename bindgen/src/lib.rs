@@ -4,15 +4,15 @@
 
 pub mod gen_cs;
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 use camino::{Utf8Path, Utf8PathBuf};
 use clap::Parser;
-use fs_err::File;
 pub use gen_cs::generate_bindings;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::io::Write;
-use uniffi_bindgen::{Component, GenerationSettings};
+use uniffi_bindgen::{
+    BindgenLoader, BindgenPaths, BindgenPathsLayer, CargoMetadataOptions, Component, GlobalConfig,
+};
 
 #[derive(Parser)]
 #[clap(name = "uniffi-bindgen")]
@@ -55,128 +55,132 @@ pub struct ConfigBindings {
     csharp: gen_cs::Config,
 }
 
-struct BindingGenerator {
+fn write_bindings(
+    out_dir: &Utf8Path,
+    components: &[Component<gen_cs::Config>],
     try_format_code: bool,
+) -> anyhow::Result<()> {
+    for Component { ci, config, .. } in components {
+        let bindings_file = out_dir.join(format!("{}.cs", ci.namespace()));
+        println!("Writing bindings file {bindings_file}");
+        let bindings = gen_cs::formatting::add_header(generate_bindings(config, ci)?);
+        fs_err::write(&bindings_file, bindings)?;
+
+        if try_format_code {
+            if let Err(error) = gen_cs::formatting::format(&bindings_file) {
+                eprintln!("CSharpier could not format {bindings_file}. Run dotnet tool install -g csharpier to install it. {error:#}");
+            }
+        }
+    }
+    Ok(())
 }
 
-impl uniffi_bindgen::BindingGenerator for BindingGenerator {
-    type Config = gen_cs::Config;
+fn update_component_configs(cdylib: Option<&str>, components: &mut [Component<gen_cs::Config>]) {
+    for c in &mut *components {
+        c.config
+            .namespace
+            .get_or_insert_with(|| format!("uniffi.{}", c.ci.namespace()));
 
-    fn new_config(&self, root_toml: &toml::Value) -> Result<Self::Config> {
-        Ok(
-            match root_toml.get("bindings").and_then(|b| b.get("csharp")) {
-                Some(v) => v.clone().try_into()?,
-                None => Default::default(),
-            },
-        )
+        c.config.cdylib_name.get_or_insert_with(|| {
+            cdylib
+                .map(str::to_owned)
+                .unwrap_or_else(|| format!("uniffi_{}", c.ci.namespace()))
+        });
+
+        if !c.config.rename().is_empty() {
+            uniffi_bindgen::interface::rename(&mut c.ci, c.config.rename());
+        }
     }
-
-    fn write_bindings(
-        &self,
-        settings: &GenerationSettings,
-        components: &[Component<Self::Config>],
-    ) -> anyhow::Result<()> {
-        for Component { ci, config, .. } in components {
-            let bindings_file = settings.out_dir.join(format!("{}.cs", ci.namespace()));
-            println!("Writing bindings file {bindings_file}");
-            let mut f = File::create(&bindings_file)?;
-
-            let mut bindings = generate_bindings(config, ci)?;
-            bindings = gen_cs::formatting::add_header(bindings);
-            write!(f, "{bindings}")?;
-
-            if self.try_format_code {
-                let _ = gen_cs::formatting::format(&bindings_file)
-                    .map_err(|e| println!(
-                        "Warning: Unable to auto-format {} using CSharpier (hint: 'dotnet tool install -g csharpier'): {e:?}",
-                        bindings_file.file_name().unwrap(),
-                    ));
+    let packages = HashMap::<String, String>::from_iter(
+        components
+            .iter()
+            .map(|c| (c.ci.crate_name().to_string(), c.config.package_name())),
+    );
+    for c in &mut *components {
+        for (ext_crate, ext_package) in &packages {
+            if ext_crate != c.ci.crate_name() && !c.config.external_packages.contains_key(ext_crate)
+            {
+                c.config
+                    .external_packages
+                    .insert(ext_crate.to_string(), ext_package.clone());
             }
         }
-        Ok(())
     }
+}
 
-    fn update_component_configs(
-        &self,
-        settings: &GenerationSettings,
-        components: &mut Vec<Component<Self::Config>>,
-    ) -> Result<()> {
-        for c in &mut *components {
-            c.config
-                .namespace
-                .get_or_insert_with(|| format!("uniffi.{}", c.ci.namespace()));
+struct UdlCrateRoot(Utf8PathBuf);
 
-            c.config.cdylib_name.get_or_insert_with(|| {
-                settings
-                    .cdylib
-                    .clone()
-                    .unwrap_or_else(|| format!("uniffi_{}", c.ci.namespace()))
-            });
-
-            if !c.config.rename().is_empty() {
-                uniffi_bindgen::interface::rename(&mut c.ci, c.config.rename());
-            }
-        }
-        let packages = HashMap::<String, String>::from_iter(
-            components
-                .iter()
-                .map(|c| (c.ci.crate_name().to_string(), c.config.package_name())),
-        );
-        for c in &mut *components {
-            for (ext_crate, ext_package) in &packages {
-                if ext_crate != c.ci.crate_name()
-                    && !c.config.external_packages.contains_key(ext_crate)
-                {
-                    c.config
-                        .external_packages
-                        .insert(ext_crate.to_string(), ext_package.clone());
-                }
-            }
-        }
-        Ok(())
+impl BindgenPathsLayer for UdlCrateRoot {
+    fn get_crate_root(&self, _crate_name: &str) -> Option<Utf8PathBuf> {
+        Some(self.0.clone())
     }
 }
 
 pub fn main() -> Result<()> {
     let cli = Cli::parse();
-
+    let mut paths = BindgenPaths::default();
     if cli.library_mode {
-        let out_dir = cli
-            .out_dir
-            .expect("--out-dir is required when using --library");
-
-        let config_supplier = {
-            use uniffi_bindgen::cargo_metadata::CrateConfigSupplier;
-            use uniffi_bindgen::CargoMetadataOptions;
-            CrateConfigSupplier::from_cargo_metadata_command(
-                cargo_metadata::MetadataCommand::new(),
-                CargoMetadataOptions::default(),
-            )?
-        };
-
-        uniffi_bindgen::library_mode::generate_bindings(
-            &cli.source,
-            cli.crate_name,
-            &BindingGenerator {
-                try_format_code: !cli.no_format,
-            },
-            &config_supplier,
-            cli.config.as_deref(),
-            &out_dir,
-            !cli.no_format,
-        )
-        .map(|_| ())
+        paths.add_cargo_metadata_layer(CargoMetadataOptions::default())?;
     } else {
-        uniffi_bindgen::generate_external_bindings(
-            &BindingGenerator {
-                try_format_code: !cli.no_format,
-            },
-            &cli.source,
-            cli.config.as_deref(),
-            cli.out_dir.as_deref(),
-            None::<&Utf8Path>,
-            cli.crate_name.as_deref(),
-            !cli.no_format,
-        )
+        paths.add_layer(UdlCrateRoot(
+            uniffi_bindgen::guess_crate_root(&cli.source)?.to_owned(),
+        ));
     }
+    let override_config = cli
+        .config
+        .as_deref()
+        .map(|path| {
+            let text = fs_err::read_to_string(path)?;
+            toml::de::from_str::<toml::Table>(&text)
+                .with_context(|| format!("Could not read C# binding configuration from {path}"))
+        })
+        .transpose()?;
+
+    let loader = BindgenLoader::new(paths, GlobalConfig::default());
+    let metadata = loader.load_metadata(&cli.source)?;
+    if let Some(crate_name) = &cli.crate_name {
+        anyhow::ensure!(
+            metadata.contains_key(crate_name),
+            "No UniFFI metadata found for crate {crate_name}"
+        );
+    }
+    let cis = loader.load_cis(&cli.source, metadata)?;
+    let mut components = loader.load_components(cis, |_, root_toml| {
+        let mut config: toml::Table = root_toml.try_into()?;
+        if let Some(overrides) = &override_config {
+            uniffi_bindgen::merge_toml(&mut config, overrides.clone())?;
+        }
+        match config
+            .get("bindings")
+            .and_then(|bindings| bindings.get("csharp"))
+        {
+            Some(csharp) => Ok(csharp.clone().try_into()?),
+            None => Ok(gen_cs::Config::default()),
+        }
+    })?;
+    let cdylib = loader.library_name(&cli.source);
+    update_component_configs(cdylib.as_deref(), &mut components);
+    for component in &mut components {
+        component.ci.derive_ffi_funcs()?;
+        // Replace the loader's pre-rename list without cloning it into the new list.
+        component.ci.set_all_component_interfaces(Vec::new());
+    }
+    let interfaces = components
+        .iter()
+        .map(|component| component.ci.clone())
+        .collect::<Vec<_>>();
+    for component in &mut components {
+        component
+            .ci
+            .set_all_component_interfaces(interfaces.clone());
+    }
+    if let Some(crate_name) = cli.crate_name {
+        components.retain(|component| component.ci.crate_name() == crate_name);
+    }
+    let out_dir = cli
+        .out_dir
+        .as_deref()
+        .unwrap_or_else(|| cli.source.parent().unwrap_or_else(|| Utf8Path::new(".")));
+    fs_err::create_dir_all(out_dir)?;
+    write_bindings(out_dir, &components, !cli.no_format)
 }
